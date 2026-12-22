@@ -35,6 +35,15 @@ public:
         }
         displaceX(40.0f);
     }
+    void displaceY(){
+        Bottom-=60;
+    }
+    void MoveY(){
+        displaceY();
+        for(auto&alien:Enemies){
+            alien->displaceY(60);
+        }
+    }
     std::vector<std::unique_ptr<Alien>>Enemies;
     float RightMost;
     float LeftMost;

@@ -29,9 +29,11 @@ public:
     void MoveBatallion(){
         batalion.MoveBatallion();
         if(batalion.RightMost>=window->GetWidth()){
-            batalion.reverse();
+            batalion.MoveY();
+            batalion.reverse();  
         }
         else if(batalion.LeftMost<=10){
+            batalion.MoveY();
             batalion.reverse();
         }
     }
