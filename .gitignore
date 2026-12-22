@@ -1,1 +1,4 @@
 progress/
+a.out
+build/*
+vendor/*
