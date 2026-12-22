@@ -3,7 +3,7 @@
 
 class Rectangle{
 public:
-    Rectangle(const SDL_Rect& rect):rect(rect){
+    Rectangle(const SDL_Rect& rect):rect(rect),posX(rect.x),posY(rect.y){
     }
 
     void Render(SDL_Surface* surface){
@@ -16,7 +16,7 @@ public:
             surface,
             &rect,
             SDL_MapRGBA(
-                fmt,nullptr,255,255,255,255
+                fmt,nullptr,r,g,b,a
             )
         );
         
@@ -30,11 +30,16 @@ public:
             );
         }
     }
-    void displaceX(int x){
-        rect.x += x;
+    void reverse(){
+        xspeed*=-1;
     }
-    void displaceY(int y){
-        rect.y+=y;
+    void displaceX(float x){
+        posX += x*xspeed;
+        rect.x = posX;
+    }
+    void displaceY(float y){
+        posY+=y;
+        rect.y=posY;
     }
     int GetX(){
         return rect.x;
@@ -58,11 +63,14 @@ protected:
     bool isMouseHovering{false};
 private:
     SDL_Rect rect;
-    SDL_Color Color;
+    SDL_Color Color{255,255,255,1};
+    float posX;
+    float posY;
     bool isWithinRect(int x,int y){
         int X = GetX();
         int Y = GetY();
         if(x>X && x<X + GetW() && y>Y && y< Y + GetH())return true;
         return false;
     }
+    int xspeed{+1};
 };

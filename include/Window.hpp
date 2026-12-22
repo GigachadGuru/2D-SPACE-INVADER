@@ -40,7 +40,7 @@ public:
             GetSurface(),
             nullptr,
             SDL_MapRGBA(
-                fmt,nullptr,40,40,40,1
+                fmt,nullptr,40,40,40,255
             )
         );
     }

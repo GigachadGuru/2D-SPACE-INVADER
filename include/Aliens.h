@@ -31,19 +31,24 @@ public:
     void HandleEvent(SDL_Event &event){
 
     }
-    void displaceX(int x){
+    void displaceX(float x){
         for(auto&comp:Components){
             comp->displaceX(x);
         }
     }
 
-    void displaceY(int y){
+    void displaceY(float y){
         for(auto&comp:Components){
             comp->displaceY(y);
         }
     }
+    void reverse(){
+        for(auto&comp:Components){
+            comp->reverse();
+        } 
+    }
+    
 private:
     std::vector<std::unique_ptr<Rectangle>> Components;
-    
     
 };
