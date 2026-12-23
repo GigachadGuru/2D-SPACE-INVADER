@@ -49,4 +49,5 @@ public:
     float LeftMost;
     float Bottom;
     int xspeed{+1};
+
 };

@@ -7,17 +7,26 @@
 #include "button.hpp"
 #include "Window.hpp"
 #include "batallion.hpp"
+#include "GameOver.hpp"
 class UI{
 public:
     UI(Window*window):window(window){
         
     }
     void Render(SDL_Surface* surface){
-        for(auto&alien:batalion.Enemies){
-            alien->Render(surface);
-        }
-        player.Render(surface);
-        Quit.Render(surface);
+        switch(screenNo){
+            case 1:
+                for(auto&alien:batalion.Enemies){
+                alien->Render(surface);
+                }
+                player.Render(surface);
+                Quit.Render(surface);
+                break;
+            case 2:
+                overWindow.Render(surface);
+                break;
+        };
+
     }
     void HandleEvent(SDL_Event & event){
         for(auto&alien:batalion.Enemies){
@@ -28,19 +37,13 @@ public:
     }
     void MoveBatallion(){
         
-        if(batalion.RightMost>=window->GetWidth()){
+        if(batalion.RightMost>=window->GetWidth() && batalion.xspeed>0|| batalion.LeftMost<=10 && batalion.xspeed<0){
             batalion.reverse();
-            elapsed= -1;
+            elapsed= -0.5;
             batalion.MoveY();
-        }
-        else{
-            batalion.MoveBatallion();
-        }
-        if(batalion.LeftMost<=10){
-            batalion.reverse();
-            elapsed= -1;
-            batalion.MoveY();
-            
+            if(batalion.Bottom>= window->GetHeight()){
+                screenNo = 2;
+            }
         }
         else{
             batalion.MoveBatallion();
@@ -60,4 +63,6 @@ private:
     float elapsed{0};
     float interval{1};
     Button Quit{{window->GetWidth()-40,5,30,30}};
+    int screenNo{1};
+    GameOver overWindow;
 };
