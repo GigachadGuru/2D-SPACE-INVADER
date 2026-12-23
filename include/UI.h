@@ -27,14 +27,23 @@ public:
         Quit.HandleQuitEvent(event);
     }
     void MoveBatallion(){
-        batalion.MoveBatallion();
+        
         if(batalion.RightMost>=window->GetWidth()){
-            batalion.MoveY();
-            batalion.reverse();  
-        }
-        else if(batalion.LeftMost<=10){
-            batalion.MoveY();
             batalion.reverse();
+            elapsed= -1;
+            batalion.MoveY();
+        }
+        else{
+            batalion.MoveBatallion();
+        }
+        if(batalion.LeftMost<=10){
+            batalion.reverse();
+            elapsed= -1;
+            batalion.MoveY();
+            
+        }
+        else{
+            batalion.MoveBatallion();
         }
     }
     void Update(float dt){

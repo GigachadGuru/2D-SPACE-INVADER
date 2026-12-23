@@ -36,7 +36,7 @@ public:
         displaceX(40.0f);
     }
     void displaceY(){
-        Bottom-=60;
+        Bottom+=60;
     }
     void MoveY(){
         displaceY();
