@@ -8,21 +8,22 @@
 #include "Window.hpp"
 #include "batallion.hpp"
 #include "GameOver.hpp"
+
 class UI{
 public:
     UI(Window*window):window(window){
         
     }
     void Render(SDL_Surface* surface){
-        switch(screenNo){
-            case 1:
+        switch(screen){
+            case Screen::Game:
                 for(auto&alien:batalion.Enemies){
                 alien->Render(surface);
                 }
                 player.Render(surface);
                 Quit.Render(surface);
                 break;
-            case 2:
+            case Screen::Over:
                 overWindow.Render(surface);
                 break;
         };
@@ -42,7 +43,7 @@ public:
             elapsed= -0.5;
             batalion.MoveY();
             if(batalion.Bottom>= window->GetHeight()){
-                screenNo = 2;
+                screen = Screen::Over;
             }
         }
         else{
@@ -59,10 +60,14 @@ public:
 private:
     Battalion batalion;
     SpaceShip player;
+    enum Screen{
+        Game,Over,Start
+    };
     Window * window;
     float elapsed{0};
     float interval{1};
     Button Quit{{window->GetWidth()-40,5,30,30}};
-    int screenNo{1};
+    Screen screen{Game};
     GameOver overWindow;
+    
 };

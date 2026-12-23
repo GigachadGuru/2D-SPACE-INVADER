@@ -10,6 +10,9 @@ public:
 
     }
     void Render(SDL_Surface*surface){
+        
+    }   
+    void handleEvent(SDL_Event & e){
 
     }
 };
