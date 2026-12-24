@@ -7,7 +7,7 @@
 
 class Alien{
 public:
-    Alien(int x,int y):InitialPosX(x),InitialPosY(y){
+    Alien(int x,int y):InitialPosX(x),InitialPosY(y),currPos({x,y}){
 
         Components.emplace_back(std::make_unique<Rectangle>(SDL_Rect{x,y,10,10}));//left ear
         Components.emplace_back(std::make_unique<Rectangle>(SDL_Rect{x+60,y,10,10}));//right ear
@@ -74,7 +74,7 @@ public:
         int Y = currPos.second;
         int x = ammoPos.first;
         int y = ammoPos.second;
-        if(x>X && x<=X+70 && y<=Y+50 && y>Y) {return true;}
+        if(x>X-10 && x<=X+80 && y<=Y+60 && y>Y) {return true;}
         return false;
     }
     ~Alien(){
