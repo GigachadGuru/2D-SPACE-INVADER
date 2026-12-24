@@ -35,6 +35,9 @@ public:
         }
         displaceX(40.0f);
     }
+    void rePos(){
+        
+    }
     void displaceY(){
         Bottom+=60;
     }

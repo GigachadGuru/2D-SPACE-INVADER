@@ -30,6 +30,7 @@ public:
             );
         }
     }
+    
     void reverse(){
         xspeed*=-1;
     }

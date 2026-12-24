@@ -11,8 +11,7 @@
 
 class UI{
 public:
-    UI(Window*window):window(window){
-        
+    UI(Window*window):window(window),player(window->GetWidth()/2 - 31,window->GetHeight()-50){
     }
     void Render(SDL_Surface* surface){
         switch(screen){
@@ -25,16 +24,21 @@ public:
                 break;
             case Screen::Over:
                 overWindow.Render(surface);
+                Quit.Render(surface);
                 break;
         };
 
     }
+    enum Screen{
+        Game,Over,Start
+    };
     void HandleEvent(SDL_Event & event){
         for(auto&alien:batalion.Enemies){
             alien->HandleEvent(event);
         }
-        player.HandleEvent(event);
+        player.HandleEvent(event,window);
         Quit.HandleQuitEvent(event);
+        screen = overWindow.handleEvent(event);
     }
     void MoveBatallion(){
         
@@ -58,12 +62,10 @@ public:
         }
     }
 private:
+    Window * window;
     Battalion batalion;
     SpaceShip player;
-    enum Screen{
-        Game,Over,Start
-    };
-    Window * window;
+    
     float elapsed{0};
     float interval{1};
     Button Quit{{window->GetWidth()-40,5,30,30}};
