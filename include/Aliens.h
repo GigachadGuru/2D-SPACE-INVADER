@@ -69,6 +69,19 @@ public:
     void shoot(){
         ammos.emplace_back(missile(currPos.first+35,currPos.second+20));
     }
+    bool isWithinBox(std::pair<int,int>ammoPos){
+        int X = currPos.first;
+        int Y = currPos.second;
+        int x = ammoPos.first;
+        int y = ammoPos.second;
+        if(x>X && x<=X+70 && y<=Y+50 && y>Y) {return true;}
+        return false;
+    }
+    ~Alien(){
+        for(auto&comp:Components){
+            comp.reset();
+        }
+    }
 private:
     std::vector<std::unique_ptr<Rectangle>> Components;
     std::vector<missile>ammos;

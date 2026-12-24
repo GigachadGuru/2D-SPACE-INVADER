@@ -4,7 +4,7 @@
 
 class missile{
 public:
-    missile(int x ,int y):ammo({x,y,5,20}){
+    missile(int x ,int y):ammo({x,y,5,20}),currPos({x,y}){
     }
     void Render(SDL_Surface* surface){
         ammo.Render(surface);
@@ -17,10 +17,15 @@ public:
     }
     void displaceY(int y){
         ammo.displaceY(y);
+        currPos.second+=y;
     }
     int getHeight(){
         return 20;
     }
+    std::pair<int,int> getPos(){
+        return currPos;
+    }
 private:    
     Rectangle ammo;
+    std::pair<int,int>currPos;
 };

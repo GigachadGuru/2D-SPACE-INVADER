@@ -37,6 +37,7 @@ public:
     }
     void rePos(){
         for(auto&alien: Enemies){
+            if(alien)
             alien->rePos();
         }
         RightMost = 10+ 8*100;
@@ -50,6 +51,7 @@ public:
     void MoveY(){
         displaceY();
         for(auto&alien:Enemies){
+            if(alien)
             alien->displaceY(60);
         }
     }
@@ -57,9 +59,8 @@ public:
         std::random_device rd;
         std::mt19937 gen(rd());
         std::uniform_int_distribution<size_t> dist(0, Enemies.size() - 1);        
-
         auto& alien = Enemies[dist(gen)];
-        alien->shoot();
+        if(alien)alien->shoot();
     }
     std::vector<std::unique_ptr<Alien>>Enemies;
     float RightMost;

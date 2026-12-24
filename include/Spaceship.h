@@ -2,7 +2,7 @@
 #include<SDL3/SDL.h>
 #include "Window.hpp"
 #include "missile.hpp"
-
+#include "batallion.hpp"
 class SpaceShip{
 public :
     SpaceShip(int x,int y):currPos{x,y}{
@@ -16,7 +16,7 @@ public :
             comp->Render(surface);
         }
         for(auto&ammo:Ammos){
-            ammo.Render(surface);
+            ammo->Render(surface);
         }
     }
     void HandleEvent(SDL_Event & event,Window*window){
@@ -53,13 +53,19 @@ public :
                 }
             }
             else if(event.key.key == SDLK_SPACE){
-                Ammos.emplace_back(missile(currPos.first+2,currPos.second-20));
+                Ammos.emplace_back(std::make_unique<missile>(missile(currPos.first+2,currPos.second-20)));
             }
         }
     }
-    void MoveMissiles(){
+    void MoveMissiles(Battalion&batalion){
         for(auto&ammo:Ammos){
-            ammo.displaceY(-60);
+            ammo->displaceY(-60);
+            for(auto&alien:batalion.Enemies){
+                if(alien->isWithinBox(ammo->getPos())){
+                    alien = nullptr;//runs the destructor
+                    ammo = nullptr;
+                }
+            }
         }
     }
     std::pair<int,int> getShipPos(){
@@ -71,5 +77,5 @@ private:
     int width;
     bool right{true};
     std::pair<int,int> currPos;
-    std::vector<missile>Ammos;
+    std::vector<std::unique_ptr<missile>>Ammos;
 };

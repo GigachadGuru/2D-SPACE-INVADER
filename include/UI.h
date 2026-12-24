@@ -17,6 +17,7 @@ public:
         switch(screen){
             case Screen::Game:
                 for(auto&alien:batalion.Enemies){
+                    if(alien)
                     alien->Render(surface);
                 }
                 player.Render(surface);
@@ -32,6 +33,7 @@ public:
     
     void HandleEvent(SDL_Event & event){
         for(auto&alien:batalion.Enemies){
+            if(alien)
             alien->HandleEvent(event);
         }
         player.HandleEvent(event,window);
@@ -66,8 +68,9 @@ public:
         }
         if(elapsedForMissile>=intervalForMissile){
             elapsedForMissile=0;
-            player.MoveMissiles();
+            player.MoveMissiles(batalion);
             for(auto&alien:batalion.Enemies){
+                if(alien)
                 alien->MoveMissiles();
             }
         }
