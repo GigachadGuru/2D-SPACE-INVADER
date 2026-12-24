@@ -36,7 +36,7 @@ public:
         }
         player.HandleEvent(event,window);
         Quit.HandleQuitEvent(event);
-        screen = overWindow.handleEvent(event);
+        overWindow.handleEvent(event,screen);
     }
     void MoveBatallion(){
         

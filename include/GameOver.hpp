@@ -21,16 +21,21 @@ public:
             SDL_BlitSurface(overNoScreen,nullptr,surface,nullptr);
         }
     }   
-    Screen handleEvent(SDL_Event & e){
-        if(e.type==SDL_EVENT_KEY_DOWN){
-            if(e.key.key == SDLK_LEFT || e.key.key==SDLK_RIGHT){
-                currChoice = currChoice==choice::Yes?choice::No:choice::Yes;
-            }
-            if(e.key.key == SDLK_RETURN){
-                if(currChoice==choice::No)
-                {
-                    SDL_Event event{.type=SDL_EVENT_QUIT};
-                    SDL_PushEvent(&event);
+    void handleEvent(SDL_Event & e,Screen &screen){
+        if(screen == Screen::Over){
+            if(e.type==SDL_EVENT_KEY_DOWN){
+                if(e.key.key == SDLK_LEFT || e.key.key==SDLK_RIGHT){
+                    currChoice = currChoice==choice::Yes?choice::No:choice::Yes;
+                }
+                if(e.key.key == SDLK_RETURN){
+                    if(currChoice==choice::No)
+                    {
+                        SDL_Event event{.type=SDL_EVENT_QUIT};
+                        SDL_PushEvent(&event);
+                    }
+                    if(currChoice == choice::Yes){
+                        screen = Screen::Game;
+                    }
                 }
             }
         }
