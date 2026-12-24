@@ -16,6 +16,7 @@ public :
             comp->Render(surface);
         }
         for(auto&ammo:Ammos){
+            if(ammo)
             ammo->Render(surface);
         }
     }
@@ -48,7 +49,6 @@ public :
                     currPos.first-=5;
                     for(auto&comp:Components){
                         comp->displaceX(5);
-                        
                     }
                 }
             }
@@ -59,11 +59,17 @@ public :
     }
     void MoveMissiles(Battalion&batalion){
         for(auto&ammo:Ammos){
-            ammo->displaceY(-60);
-            for(auto&alien:batalion.Enemies){
-                if(alien->isWithinBox(ammo->getPos())){
-                    alien = nullptr;//runs the destructor
-                    ammo = nullptr;
+            if(ammo)
+            {
+                ammo->displaceY(-60);
+                for(auto&alien:batalion.Enemies)
+                {
+                    if(alien && alien->isWithinBox(ammo->getPos()))
+                    {
+                        alien = nullptr;//runs the destructor
+                        ammo = nullptr;
+                        break;
+                    }
                 }
             }
         }

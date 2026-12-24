@@ -25,12 +25,14 @@ public:
     }
     void reverse(){
         for(auto&alien:Enemies){
+            if(alien)
             alien->reverse();
         }
         xspeed*=-1;
     }
     void MoveBatallion(){
         for(auto&alien:Enemies){
+            if(alien)
             alien->displaceX(40);
         }
         displaceX(40.0f);
