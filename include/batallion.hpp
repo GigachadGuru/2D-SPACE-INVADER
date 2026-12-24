@@ -36,7 +36,13 @@ public:
         displaceX(40.0f);
     }
     void rePos(){
-        
+        for(auto&alien: Enemies){
+            alien->rePos();
+        }
+        RightMost = 10+ 8*100;
+        LeftMost = 10 ;
+        Bottom = 10 + 4*100;
+        xspeed = 1;
     }
     void displaceY(){
         Bottom+=60;

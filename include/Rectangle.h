@@ -3,7 +3,7 @@
 
 class Rectangle{
 public:
-    Rectangle(const SDL_Rect& rect):rect(rect),posX(rect.x),posY(rect.y){
+    Rectangle(const SDL_Rect& rect):rect(rect),posX(rect.x),posY(rect.y),initialX(rect.x),initialY(rect.y){
     }
 
     void Render(SDL_Surface* surface){
@@ -30,7 +30,13 @@ public:
             );
         }
     }
-    
+    void rePos(){
+        rect.x = initialX;
+        rect.y = initialY;
+        posX = initialX;
+        posY = initialY;
+        xspeed= 1;
+    }
     void reverse(){
         xspeed*=-1;
     }
@@ -74,4 +80,6 @@ private:
         return false;
     }
     int xspeed{+1};
+    int initialX;
+    int initialY;
 };

@@ -36,7 +36,11 @@ public:
         }
         player.HandleEvent(event,window);
         Quit.HandleQuitEvent(event);
+        Screen wasScreen = screen;
         overWindow.handleEvent(event,screen);
+        if(wasScreen==Screen::Over && screen==Screen::Game){
+            batalion.rePos();
+        }
     }
     void MoveBatallion(){
         

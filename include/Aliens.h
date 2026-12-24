@@ -47,8 +47,11 @@ public:
             comp->reverse();
         } 
     }
-    
+    void rePos(){
+        for(auto&comp:Components){
+            comp->rePos();
+        }
+    }
 private:
     std::vector<std::unique_ptr<Rectangle>> Components;
-    
 };
