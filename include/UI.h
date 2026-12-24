@@ -11,7 +11,9 @@
 #include "screens.hpp"
 class UI{
 public:
-    UI(Window*window):window(window),player(window->GetWidth()/2 - 31,window->GetHeight()-50){
+    UI(Window*window):window(window)
+    {
+        player = new SpaceShip(window->GetWidth()/2 - 31,window->GetHeight()-50);
     }
     void Render(SDL_Surface* surface){
         switch(screen){
@@ -20,7 +22,7 @@ public:
                     if(alien)
                     alien->Render(surface);
                 }
-                player.Render(surface);
+                player->Render(surface);
                 Quit.Render(surface);
                 break;
             case Screen::Over:
@@ -36,7 +38,7 @@ public:
             if(alien)
             alien->HandleEvent(event);
         }
-        player.HandleEvent(event,window);
+        player->HandleEvent(event,window);
         Quit.HandleQuitEvent(event);
         Screen wasScreen = screen;
         overWindow.handleEvent(event,screen);
@@ -68,17 +70,20 @@ public:
         }
         if(elapsedForMissile>=intervalForMissile){
             elapsedForMissile=0;
-            player.MoveMissiles(batalion);
+            player->MoveMissiles(batalion);
             for(auto&alien:batalion.Enemies){
                 if(alien)
-                alien->MoveMissiles();
+                {
+                    alien->MoveMissiles(player);
+                    
+                }
             }
         }
     }
 private:
     Window * window;
     Battalion batalion;
-    SpaceShip player;
+    SpaceShip *player;
     float elapsedForMissile{0};
     float intervalForMissile{0.2f};
     float elapsed{0};
