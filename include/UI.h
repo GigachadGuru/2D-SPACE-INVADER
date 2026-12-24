@@ -22,7 +22,7 @@ public:
                     if(alien)
                     alien->Render(surface);
                 }
-                player->Render(surface);
+                if(player)player->Render(surface);
                 Quit.Render(surface);
                 break;
             case Screen::Over:
@@ -38,7 +38,7 @@ public:
             if(alien)
             alien->HandleEvent(event);
         }
-        player->HandleEvent(event,window);
+        if(player)player->HandleEvent(event,window);
         Quit.HandleQuitEvent(event);
         Screen wasScreen = screen;
         overWindow.handleEvent(event,screen);
@@ -70,11 +70,22 @@ public:
         }
         if(elapsedForMissile>=intervalForMissile){
             elapsedForMissile=0;
-            player->MoveMissiles(batalion);
+            if(player)player->MoveMissiles(batalion);
             for(auto&alien:batalion.Enemies){
                 if(alien)
                 {
-                    alien->MoveMissiles(player);
+                    for(auto&ammo:alien->GetAmmos())
+                    {
+                        if(ammo)
+                        {
+                            ammo->displaceY(+10);
+                            if(player && player->isWithinBox(ammo->getPos()))
+                            {
+                                ammo = nullptr;
+                                player->hit();
+                            }
+                        }
+                    }
                     
                 }
             }

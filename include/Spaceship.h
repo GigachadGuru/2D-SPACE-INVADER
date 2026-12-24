@@ -18,6 +18,7 @@ public :
         Components.emplace_back(std::make_unique<Rectangle>(SDL_Rect{x-20,y+10,52,5}));
         Components.emplace_back(std::make_unique<Rectangle>(SDL_Rect{x-22,y+15,56,10}));
         Components.emplace_back(std::make_unique<Rectangle>(SDL_Rect{x-30,y+25,72,10}));
+        setColor();
     }
     void Render(SDL_Surface* surface){
         for(auto&comp:Components){
@@ -84,13 +85,13 @@ public :
     }
     void hit(){
         lives--;
-        if(lives==0){
-
+        if(lives<=0){
+            delete this;
         }
         else{
             setColor();
-            delete this;
         }
+
     }
     std::pair<int,int> getShipPos(){
         return currPos;

@@ -4,7 +4,7 @@
 #include<vector>
 #include<memory>
 #include<missile.hpp>
-#include "Spaceship.h"
+
 
 class Alien{
 public:
@@ -64,24 +64,9 @@ public:
             currPos.second = InitialPosY;
         }
     }
-    void MoveMissiles(SpaceShip *player){
-        for(auto&ammo:ammos)
-        {
-            if(ammo)
-            {
-                ammo->displaceY(+10);
-                if(player && player->isWithinBox(ammo->getPos()))
-                {
-                    ammo = nullptr;
-                    player->hit();
 
-                }
-            }
-            
-        }
-    }
     void shoot(){
-        ammos.emplace_back(missile(currPos.first+35,currPos.second+20));
+        ammos.emplace_back(std::make_unique<missile>(currPos.first+35,currPos.second+20));
     }
     bool isWithinBox(std::pair<int,int>ammoPos){
         int X = currPos.first;
@@ -96,6 +81,10 @@ public:
             comp.reset();
         }
     }
+
+    std::vector<std::unique_ptr<missile>>& GetAmmos(){
+        return ammos;
+    }    
 private:
     std::vector<std::unique_ptr<Rectangle>> Components;
     std::vector<std::unique_ptr<missile>>ammos;
