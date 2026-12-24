@@ -4,8 +4,8 @@
 #include<vector>
 #include<memory>
 #include<SDL3/SDL_surface.h>
+#include "screens.hpp"
 
-class UI;
 
 class GameOver{
 public:
@@ -21,7 +21,7 @@ public:
             SDL_BlitSurface(overNoScreen,nullptr,surface,nullptr);
         }
     }   
-    UI::Screen handleEvent(SDL_Event & e){
+    Screen handleEvent(SDL_Event & e){
         if(e.type==SDL_EVENT_KEY_DOWN){
             if(e.key.key == SDLK_LEFT || e.key.key==SDLK_RIGHT){
                 currChoice = currChoice==choice::Yes?choice::No:choice::Yes;
@@ -32,12 +32,7 @@ public:
                     SDL_Event event{.type=SDL_EVENT_QUIT};
                     SDL_PushEvent(&event);
                 }
-                else
-                {
-                    return UI::Screen::Game;
-                }
             }
-            return UI::Over;
         }
     }
 private:

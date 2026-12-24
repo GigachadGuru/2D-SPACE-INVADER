@@ -8,7 +8,7 @@
 #include "Window.hpp"
 #include "batallion.hpp"
 #include "GameOver.hpp"
-
+#include "screens.hpp"
 class UI{
 public:
     UI(Window*window):window(window),player(window->GetWidth()/2 - 31,window->GetHeight()-50){
@@ -17,7 +17,7 @@ public:
         switch(screen){
             case Screen::Game:
                 for(auto&alien:batalion.Enemies){
-                alien->Render(surface);
+                    alien->Render(surface);
                 }
                 player.Render(surface);
                 Quit.Render(surface);
@@ -29,9 +29,7 @@ public:
         };
 
     }
-    enum Screen{
-        Game,Over,Start
-    };
+    
     void HandleEvent(SDL_Event & event){
         for(auto&alien:batalion.Enemies){
             alien->HandleEvent(event);
@@ -69,7 +67,7 @@ private:
     float elapsed{0};
     float interval{1};
     Button Quit{{window->GetWidth()-40,5,30,30}};
-    Screen screen{Game};
+    Screen screen{Screen::Game};
     GameOver overWindow;
     
 };
