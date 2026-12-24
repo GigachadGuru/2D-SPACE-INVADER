@@ -83,14 +83,15 @@ public :
             }
         }
     }
-    void hit(){
+    bool hit(){
         lives--;
         if(lives<=0){
-            delete this;
+            return true;
         }
         else{
             setColor();
         }
+        return false;
 
     }
     std::pair<int,int> getShipPos(){

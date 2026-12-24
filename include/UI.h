@@ -82,7 +82,9 @@ public:
                             if(player && player->isWithinBox(ammo->getPos()))
                             {
                                 ammo = nullptr;
-                                player->hit();
+                                if(player->hit()){
+                                    screen = Screen::Over;
+                                }
                             }
                         }
                     }
