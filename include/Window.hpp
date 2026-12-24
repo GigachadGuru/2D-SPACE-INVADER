@@ -51,7 +51,7 @@ public:
     SDL_Surface* GetSurface(){
         return SDL_GetWindowSurface(SDLWindow);
     }
-    int GetWidth(){return 1000;}
+    int GetWidth(){return 1300;}
     int GetHeight(){return 700;}
 
     //copy disabled

@@ -1,6 +1,8 @@
 #pragma once
 #include<SDL3/SDL.h>
 #include "Window.hpp"
+#include "missile.hpp"
+
 class SpaceShip{
 public :
     SpaceShip(int x,int y):currPos{x,y}{
@@ -12,6 +14,9 @@ public :
     void Render(SDL_Surface* surface){
         for(auto&comp:Components){
             comp->Render(surface);
+        }
+        for(auto&ammo:Ammos){
+            ammo.Render(surface);
         }
     }
     void HandleEvent(SDL_Event & event,Window*window){
@@ -47,6 +52,14 @@ public :
                     }
                 }
             }
+            else if(event.key.key == SDLK_SPACE){
+                Ammos.emplace_back(missile(currPos.first+2,currPos.second-20));
+            }
+        }
+    }
+    void MoveMissiles(){
+        for(auto&ammo:Ammos){
+            ammo.displaceY(-60);
         }
     }
     std::pair<int,int> getShipPos(){
@@ -58,4 +71,5 @@ private:
     int width;
     bool right{true};
     std::pair<int,int> currPos;
+    std::vector<missile>Ammos;
 };

@@ -3,9 +3,11 @@
 #include "./Rectangle.h"
 #include<vector>
 #include<memory>
+#include<missile.hpp>
+
 class Alien{
 public:
-    Alien(int x,int y){
+    Alien(int x,int y):InitialPosX(x),InitialPosY(y){
 
         Components.emplace_back(std::make_unique<Rectangle>(SDL_Rect{x,y,10,10}));//left ear
         Components.emplace_back(std::make_unique<Rectangle>(SDL_Rect{x+60,y,10,10}));//right ear
@@ -27,6 +29,10 @@ public:
             comp->SetColor({255,255,255,1});
             comp->Render(surface);
         }
+        for(auto&ammo:ammos){
+            ammo.Render(surface);
+        }
+
     }
     void HandleEvent(SDL_Event &event){
 
@@ -35,12 +41,14 @@ public:
         for(auto&comp:Components){
             comp->displaceX(x);
         }
+        currPos.first = Components[0]->GetX();
     }
 
     void displaceY(float y){
         for(auto&comp:Components){
             comp->displaceY(y);
         }
+        currPos.second = Components[0]->GetY();
     }
     void reverse(){
         for(auto&comp:Components){
@@ -50,8 +58,21 @@ public:
     void rePos(){
         for(auto&comp:Components){
             comp->rePos();
+            currPos.first = InitialPosX;
+            currPos.second = InitialPosY;
         }
+    }
+    void MoveMissiles(){
+        for(auto&ammo:ammos)
+        ammo.displaceY(+10);
+    }
+    void shoot(){
+        ammos.emplace_back(missile(currPos.first+35,currPos.second+20));
     }
 private:
     std::vector<std::unique_ptr<Rectangle>> Components;
+    std::vector<missile>ammos;
+    std::pair<int,int>currPos;
+    int InitialPosX;
+    int InitialPosY;
 };

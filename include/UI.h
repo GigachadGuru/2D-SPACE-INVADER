@@ -58,16 +58,26 @@ public:
     }
     void Update(float dt){
         elapsed+=dt;
+        elapsedForMissile+=dt;
         if(elapsed>=interval){
             elapsed = 0.0f;
             MoveBatallion();
+            batalion.AlienShoot();
+        }
+        if(elapsedForMissile>=intervalForMissile){
+            elapsedForMissile=0;
+            player.MoveMissiles();
+            for(auto&alien:batalion.Enemies){
+                alien->MoveMissiles();
+            }
         }
     }
 private:
     Window * window;
     Battalion batalion;
     SpaceShip player;
-    
+    float elapsedForMissile{0};
+    float intervalForMissile{0.2f};
     float elapsed{0};
     float interval{1};
     Button Quit{{window->GetWidth()-40,5,30,30}};

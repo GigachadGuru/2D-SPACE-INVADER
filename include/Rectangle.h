@@ -66,6 +66,7 @@ public:
     SDL_Color GetColor(){
         return Color;
     }
+    
 protected:
     bool isMouseHovering{false};
 private:
